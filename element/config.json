@@ -1,0 +1,28 @@
+{
+  "default_server_config": {
+    "m.homeserver": {
+      "base_url": "`https://SYNAPSE_PUBLIC_DOMAIN`",
+      "server_name": "SYNAPSE_SERVER_NAME"
+    }
+  },
+  "disable_custom_urls": true,
+  "disable_guests": true,
+  "brand": "Chat Famille",
+  "show_labs_settings": true,
+  "room_directory": {
+    "servers": ["SYNAPSE_SERVER_NAME"]
+  },
+  "default_theme": "custom-Famille",
+  "setting_defaults": {
+    "custom_themes": [
+      {
+        "name": "Famille",
+        "is_dark": false,
+        "colors": {
+          "accent-color": "#2e7d32",
+          "primary-color": "#2e7d32"
+        }
+      }
+    ]
+  }
+}
