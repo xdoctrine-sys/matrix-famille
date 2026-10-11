@@ -1,8 +1,8 @@
 {
   "default_server_config": {
     "m.homeserver": {
-      "base_url": "https://SYNAPSE_PUBLIC_DOMAIN",
-      "server_name": "SYNAPSE_SERVER_NAME"
+      "base_url": "https://synapse-production-5725.up.railway.app",
+      "server_name": "synapse-production-5725.up.railway.app"
     }
   },
   "disable_custom_urls": true,
@@ -10,7 +10,7 @@
   "brand": "Chat Famille",
   "show_labs_settings": true,
   "room_directory": {
-    "servers": ["SYNAPSE_SERVER_NAME"]
+    "servers": ["synapse-production-5725.up.railway.app"]
   },
   "default_theme": "custom-Famille",
   "setting_defaults": {
