@@ -1,8 +1,7 @@
-# Remplacer "latest" par une version précise (ex. v1.12.x) une fois le déploiement validé.
 FROM vectorim/element-web:latest
-
-# L'image lit ELEMENT_WEB_PORT (80 par défaut). Sur Railway, mettre aussi PORT=8080
-# dans les variables du service pour que le domaine public pointe sur ce port.
 ENV ELEMENT_WEB_PORT=8080
-
+USER root
+RUN awk '/error_page/ && !done { print "    location /.well-known/matrix/ {"; print "        default_type application/json;"; print "        add_header Access-Control-Allow-Origin \"*\";"; print "    }"; done=1 } { print }' /etc/nginx/templates/default.conf.template > /tmp/t && mv /tmp/t /etc/nginx/templates/default.conf.template && chmod 644 /etc/nginx/templates/default.conf.template && grep -q "well-known/matrix" /etc/nginx/templates/default.conf.template
+USER nginx
 COPY config.json /app/config.json
+COPY well-known/ /app/.well-known/matrix/
