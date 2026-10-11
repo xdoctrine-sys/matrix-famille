@@ -1,7 +1,7 @@
 {
   "default_server_config": {
     "m.homeserver": {
-      "base_url": "`https://SYNAPSE_PUBLIC_DOMAIN`",
+      "base_url": "https://SYNAPSE_PUBLIC_DOMAIN",
       "server_name": "SYNAPSE_SERVER_NAME"
     }
   },
