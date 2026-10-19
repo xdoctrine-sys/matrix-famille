@@ -1,0 +1,269 @@
+/*
+ * Ajustements d'interface mobile (yulup.fun et preproduction).
+ *
+ * Ce fichier est servi depuis la meme origine et charge dans <head> AVANT le
+ * bundle d'Element. Les feuilles de style d'Element sont dans `@layer app-web` :
+ * toute regle non "layeree" (ce fichier) est donc prioritaire. Les `!important`
+ * ne servent qu'a couvrir les styles inline injectes par React
+ * (fond `.mx_AuthPage`, largeurs imposees par le contenu des formulaires).
+ *
+ * Aucun impact sur le chiffrement, la verification d'identite, l'acces guest,
+ * les jetons d'inscription ou Synapse.
+ */
+
+/* ------------------------------------------------------------------ */
+/* 1. Fond uni : supprime la photo de paysage (lake.jpg)              */
+/* ------------------------------------------------------------------ */
+.mx_AuthPage {
+    /* le fond est applique en style inline par AuthPage.tsx */
+    background: var(--cpd-color-bg-canvas-default) !important;
+}
+
+/* ------------------------------------------------------------------ */
+/* 2. Footer promotionnel masque                                       */
+/*    AuthFooter.tsx rend toujours le lien "Propulse par Matrix",      */
+/*    il n'existe pas d'option de configuration pour tout masquer.     */
+/* ------------------------------------------------------------------ */
+.mx_AuthPage .mx_AuthFooter {
+    display: none !important;
+}
+
+/* ------------------------------------------------------------------ */
+/* 3. Bloc "Fournisseur de compte" (ServerPicker) masque               */
+/*    Le homeserver reste fixe par `disable_custom_urls: true`         */
+/*    (deja present dans config.json) : aucun changement possible.     */
+/* ------------------------------------------------------------------ */
+.mx_AuthPage .mx_ServerPicker {
+    display: none !important;
+}
+
+/* ------------------------------------------------------------------ */
+/* 4. Mise en page plein ecran sur mobile                              */
+/*    Largeurs fixes d'Element responsables du debordement :           */
+/*      .mx_AuthBody                -> width: 500px                    */
+/*      .mx_AuthHeader              -> width: 206px                    */
+/*      .mx_AuthBody_forgot-password-> min-height: 600px               */
+/*    + largeur intrinseque des champs (~191px par champ) qui porte    */
+/*      la modale a 411px sur un ecran de 390px (contenu coupe).       */
+/* ------------------------------------------------------------------ */
+@media only screen and (max-width: 720px) {
+    /* Le conteneur devient la zone defilable : hauteur = viewport.
+       `100dvh` suit la zone visible quand le clavier s'ouvre ; `100vh`
+       sert de repli. Le parent `html` est en `overflow:hidden`, donc
+       c'est CE conteneur qui doit porter le defilement vertical.
+       `align-items:flex-start` evite qu'un contenu plus haut que le
+       viewport ne soit rogne en haut. */
+    .mx_AuthPage {
+        align-items: flex-start !important;
+        height: 100vh !important;
+        height: 100dvh !important;
+        min-height: 0 !important;
+        overflow-y: auto !important;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* La modale occupe toute la largeur ET toute la hauteur : ce n'est
+       plus une "carte" posee en haut avec un vide en dessous, mais la
+       surface de l'ecran. Element applique ici un box-shadow
+       (0 2px 4px rgba(0,0,0,.33)) et des arrondis : on les neutralise.
+       `min-height:100%` remplit la hauteur visible (le parent
+       `.mx_AuthPage` a une hauteur definie = 100dvh) SANS figer la
+       hauteur : si le contenu depasse (clavier ouvert), le parent
+       continue de defiler. */
+    .mx_AuthPage_modal {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        min-height: 100% !important;
+        box-shadow: none !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+    }
+
+    /* Le calque floute n'est plus utile sans photo de fond. */
+    .mx_AuthPage_modalBlur {
+        display: none !important;
+    }
+
+    /* Le contenu remplit la surface : flex:1 le fait grandir dans la
+       modale devenue pleine hauteur. Fond opaque : Element pose ici un
+       blanc a 59% d'opacite (laisse transparaitre le fond). */
+    .mx_AuthPage_modalContent {
+        width: 100% !important;
+        min-width: 0 !important;
+        flex: 1 1 auto !important;
+        display: flex !important;
+        flex-direction: column !important;
+        border-radius: 0 !important;
+        background-color: var(--cpd-color-bg-canvas-default) !important;
+    }
+
+    .mx_AuthPage_modalContent > * {
+        min-width: 0 !important;
+        max-width: 100% !important;
+    }
+
+    /* En-tete (logo + selecteur de langue) deja masque par Element en
+       dessous de 480px : on l'etend a toute la plage mobile. */
+    .mx_AuthHeader {
+        display: none !important;
+    }
+
+    /* Formulaire : toute la largeur, marges adaptees, zones de securite
+       du telephone (noeud / barre gestuelle) respectees. */
+    .mx_AuthBody {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        flex: 1 1 auto !important;
+        display: flex !important;
+        flex-direction: column !important;
+        /* Repartit les blocs (titre / formulaire / lien de changement)
+           sur toute la hauteur de l'ecran, sans modifier la hauteur des
+           champs ni des boutons. */
+        justify-content: space-between !important;
+        box-sizing: border-box !important;
+        border-radius: 0 !important;
+        padding: 20px !important;
+        padding-left: max(20px, env(safe-area-inset-left)) !important;
+        padding-right: max(20px, env(safe-area-inset-right)) !important;
+        padding-bottom: max(24px, env(safe-area-inset-bottom)) !important;
+    }
+
+    .mx_AuthBody.mx_AuthBody_forgot-password {
+        min-height: 0 !important;
+        justify-content: flex-start !important;
+        padding-left: max(20px, env(safe-area-inset-left)) !important;
+        padding-right: max(20px, env(safe-area-inset-right)) !important;
+    }
+
+    /* Titres et paragraphes : retour a la ligne, jamais de coupure. */
+    .mx_AuthBody h1,
+    .mx_AuthBody h2,
+    .mx_AuthBody h3,
+    .mx_AuthBody p,
+    .mx_AuthBody span,
+    .mx_AuthBody div,
+    .mx_AuthBody label,
+    .mx_AuthBody a {
+        max-width: 100% !important;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+    /* Champs : largeur de l'ecran, largeurs minimales neutralisees,
+       hauteur tactile confortable. */
+    .mx_AuthBody_fieldRow {
+        flex-wrap: wrap !important;
+    }
+
+    .mx_AuthBody_fieldRow > * {
+        flex: 1 1 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+    }
+
+    .mx_AuthBody .mx_Field,
+    .mx_AuthBody .mx_Field input,
+    .mx_AuthBody input,
+    .mx_AuthBody select,
+    .mx_AuthBody textarea {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    .mx_AuthBody input {
+        min-height: 44px !important;
+    }
+
+    /* Boutons : largeur de l'ecran et cible tactile de 44px. */
+    .mx_AuthBody button,
+    .mx_AuthBody .mx_Login_submit,
+    .mx_AuthBody .mx_AccessibleButton {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-height: 44px !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Verification de session / CompleteSecurity.
+       Arborescence reelle (Element 1.12.31) :
+         AuthPage > Glass.mx_Dialog_border > CompleteSecurityBody
+           > .mx_CompleteSecurity_header (+ .mx_CompleteSecurity_skip)
+           > .mx_CompleteSecurity_body > .mx_SetupEncryptionBody
+       Largeur fixe native a neutraliser : .mx_SetupEncryptionBody{width:600px}
+       (deborde d'un ecran de 390px). Le wrapper .mx_CompleteSecurityBody
+       porte un padding 20px/60px et un border-radius 24px : on adapte. */
+    .mx_AuthPage .mx_CompleteSecurityBody,
+    .mx_AuthPage .mx_CompleteSecurity_body,
+    .mx_AuthPage .mx_SetupEncryptionBody {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    .mx_AuthPage .mx_CompleteSecurityBody {
+        border-radius: 0 !important;
+        padding: 20px !important;
+        padding-left: max(20px, env(safe-area-inset-left)) !important;
+        padding-right: max(20px, env(safe-area-inset-right)) !important;
+        padding-bottom: max(24px, env(safe-area-inset-bottom)) !important;
+    }
+
+    /* Le bouton "Ignorer" est en position:absolute (right:24px) : on le
+       remet dans le flux pour eviter tout chevauchement sur petit ecran. */
+    .mx_AuthPage .mx_CompleteSecurity_skip {
+        position: static !important;
+        margin: 0 !important;
+    }
+
+    .mx_AuthPage .mx_CompleteSecurity_header {
+        width: 100% !important;
+        max-width: 100% !important;
+        box-sizing: border-box !important;
+        flex-wrap: wrap !important;
+    }
+
+    /* Boutons de l'ecran (dont "Se deconnecter avant verification") :
+       largeur de l'ecran et cible tactile de 44px. */
+    .mx_AuthPage .mx_CompleteSecurityBody button,
+    .mx_AuthPage .mx_CompleteSecurity_body button,
+    .mx_AuthPage .mx_SetupEncryptionBody button {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-height: 44px !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Textes de cet ecran : retour a la ligne, jamais de coupure. */
+    .mx_AuthPage .mx_CompleteSecurityBody h1,
+    .mx_AuthPage .mx_CompleteSecurityBody h2,
+    .mx_AuthPage .mx_CompleteSecurityBody h3,
+    .mx_AuthPage .mx_CompleteSecurityBody p,
+    .mx_AuthPage .mx_CompleteSecurityBody span,
+    .mx_AuthPage .mx_CompleteSecurity_body p,
+    .mx_AuthPage .mx_CompleteSecurity_body span {
+        max-width: 100% !important;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* 5. Dans le chat : deconnexion accessible au doigt                   */
+/*    Element 1.12.31 n'a aucune action de deconnexion dans le menu du */
+/*    compte. mobile-user-menu.js y injecte une entree native          */
+/*    "Se deconnecter" (clone d'une entree existante + composant natif */
+/*    QuestionDialog + action native "logout"). On garantit ici une    */
+/*    cible tactile confortable, ainsi que pour le bouton des          */
+/*    parametres du compte.                                            */
+/* ------------------------------------------------------------------ */
+@media only screen and (max-width: 720px) {
+    .mx_UserProfileSettings .mx_AccessibleButton,
+    [data-cp-signout-entry] {
+        min-height: 44px;
+    }
+}
