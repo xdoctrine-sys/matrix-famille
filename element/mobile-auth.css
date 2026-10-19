@@ -267,3 +267,113 @@
         min-height: 44px;
     }
 }
+
+/* ------------------------------------------------------------------ */
+/* 6. Page d'accueil "#/welcome" sur mobile                            */
+/*    Regroupe logo + titre + 2 boutons + selecteur de langue dans un  */
+/*    bloc centre horizontalement ET verticalement, sur un fond uni    */
+/*    identique au login. Styles limites a la page welcome (selecteurs */
+/*    .mx_Welcome / .mx_DefaultWelcome) : les ecrans login et register */
+/*    deja valides ne sont pas touches.                                */
+/*                                                                     */
+/*    Arborescence reelle (Element 1.12.31) :                          */
+/*      .mx_AuthPage_modalContent > ._glass_sepwu_8 > .mx_Welcome      */
+/*        > .mx_DefaultWelcome (logo, h1, .mx_DefaultWelcome_buttons)  */
+/*        > .mx_Dropdown.mx_LanguageDropdown.mx_AuthBody_language      */
+/*                                                                     */
+/*    Le "cadre gris" vient du conteneur Compound "Glass"              */
+/*    (._glass_sepwu_8 : background alpha-gray, contour, rayon 36px,   */
+/*    blur) ; les arrondis de la carte viennent de                     */
+/*    "._glass_sepwu_8 > :first-child { border-radius: 24px }". Les    */
+/*    deux sont neutralises. Le conteneur Glass est cible de facon     */
+/*    structurelle via :has() (Chrome 105+ ; HuaweiBrowser = Chromium  */
+/*    114) pour ne viser QUE la page welcome, sans classe hachee.      */
+/*                                                                     */
+/*    Largeurs natives responsables du debordement horizontal :        */
+/*      .mx_DefaultWelcome .mx_DefaultWelcome_buttons a -> width:380px */
+/*      (la carte ne fait que 340px de large : 40px coupes)            */
+/* ------------------------------------------------------------------ */
+@media only screen and (max-width: 720px) {
+    /* Conteneur Glass : plus de fond, de contour, d'arrondi, de marge  */
+    /* interne ni de flou. Il occupe toute la hauteur disponible.       */
+    .mx_AuthPage_modalContent > div:has(> .mx_Welcome) {
+        flex: 1 1 auto !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        padding: 0 !important;
+        background: transparent !important;
+        border: 0 !important;
+        border-radius: 0 !important;
+        outline: none !important;
+        box-shadow: none !important;
+        -webkit-backdrop-filter: none !important;
+        backdrop-filter: none !important;
+    }
+
+    /* La page devient la surface plein ecran (fond uni du login).       */
+    /* `min-height` (et non `height`) avec repli `100vh` -> `100dvh` :    */
+    /* le bloc est centre dans la hauteur visible ; si le contenu est     */
+    /* plus haut que l'ecran, la page grandit et c'est .mx_AuthPage qui  */
+    /* defile depuis le haut (le haut n'est jamais rogne). L'air natif   */
+    /* de la carte est remplace par des marges laterales de 20px.        */
+    .mx_Welcome {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+        flex: 1 1 auto !important;
+        min-height: 100vh !important;
+        min-height: 100dvh !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        background-color: var(--cpd-color-bg-canvas-default) !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        padding: 24px !important;
+        padding-left: max(20px, env(safe-area-inset-left)) !important;
+        padding-right: max(20px, env(safe-area-inset-right)) !important;
+        padding-top: max(24px, env(safe-area-inset-top)) !important;
+        padding-bottom: max(24px, env(safe-area-inset-bottom)) !important;
+    }
+
+    /* Bloc interne : largeur du conteneur (supprime la largeur 380px    */
+    /* imposee par les boutons). Le rythme vertical natif est conserve.  */
+    .mx_Welcome .mx_DefaultWelcome {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+        text-align: center !important;
+    }
+
+    /* Titre : centre, retour a la ligne possible, jamais coupe. */
+    .mx_Welcome .mx_DefaultWelcome h1 {
+        max-width: 100% !important;
+        text-align: center !important;
+        overflow-wrap: anywhere;
+        word-break: break-word;
+    }
+
+    /* Les deux boutons : meme largeur, contenus dans le bloc. */
+    .mx_Welcome .mx_DefaultWelcome_buttons {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    .mx_Welcome .mx_DefaultWelcome_buttons a {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Selecteur de langue : centre, jamais plus large que le bloc. */
+    .mx_Welcome .mx_AuthBody_language {
+        max-width: 100% !important;
+    }
+}
