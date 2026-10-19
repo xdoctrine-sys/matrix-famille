@@ -58,8 +58,14 @@ config = {
     "signing_key_path": f"{DATA}/signing.key",
     "trusted_key_servers": [{"server_name": "matrix.org"}],
     "suppress_key_server_warning": True,
+    # Inscription ouverte a tous : plus de jeton d'invitation. Aucune
+    # verification e-mail ni CAPTCHA n'est configuree, donc l'inscription
+    # est explicitement autorisee sans verification. Les limites de
+    # frequence natives de Synapse (rc_registration) restent en vigueur :
+    # aucun override n'est ajoute.
     "enable_registration": True,
-    "registration_requires_token": True,
+    "registration_requires_token": False,
+    "enable_registration_without_verification": True,
     "registration_shared_secret": env["REGISTRATION_SHARED_SECRET"],
     "macaroon_secret_key": stored["macaroon_secret_key"],
     "form_secret": stored["form_secret"],
