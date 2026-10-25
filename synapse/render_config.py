@@ -71,6 +71,12 @@ config = {
     "form_secret": stored["form_secret"],
     # Limite la mémoire utilisée par les caches (Railway facture la RAM).
     "caches": {"global_factor": 0.5},
+    # Captcha à l'inscription (actif seulement si les deux clés existent).
+    **({
+        "enable_registration_captcha": True,
+        "recaptcha_public_key": env["RECAPTCHA_PUBLIC_KEY"],
+        "recaptcha_private_key": env["RECAPTCHA_PRIVATE_KEY"],
+    } if env.get("RECAPTCHA_PUBLIC_KEY") and env.get("RECAPTCHA_PRIVATE_KEY") else {}),
 }
 
 # Le JSON est du YAML valide : pas besoin de dépendance supplémentaire.
